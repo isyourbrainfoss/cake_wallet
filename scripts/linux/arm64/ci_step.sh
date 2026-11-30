@@ -40,8 +40,9 @@ case "$step" in
     ;;
   dart_deps)
     # Android-only native stages are not needed on Linux; only sources / Dart codegen.
+    # bitbox_flutter is a git dependency in pubspec since upstream v6.5.4 (no local clone step).
     pushd scripts
-      ./build_bitbox_flutter.sh clone-only
+      if [[ -x ./build_bitbox_flutter.sh ]]; then ./build_bitbox_flutter.sh clone-only; fi
       ./prepare_torch.sh
     popd
     # mweb: MWEB is disabled on desktop, but ffigen bindings are still needed to compile.

@@ -168,7 +168,7 @@ jobs:
         with:
           name: zcash-aarch64
           path: scripts/zcash_lib/target/release
-      - name: Dart-only deps (bitbox clone, torch_dart source, mweb ffigen)
+      - name: Dart-only deps (torch_dart source, mweb ffigen)
         run: .github/scripts/in_image.sh dart_deps
       - name: reown (Dart codegen only, no Android native)
         run: .github/scripts/in_image.sh reown
